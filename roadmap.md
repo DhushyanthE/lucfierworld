@@ -12,4 +12,8 @@
 - [ ] Run a real OpenAI answer through `agent-openai` once the owner adds credits to their OpenAI billing (key currently returns `credit_balance_exhausted`; everything else verified).
 - [ ] Deploy LeviathanCoin on Sepolia once the wallet holds test ETH (wallet 0xDfcF4d79f3aE6C479AF3Ff85Bc159782fd36D677 re-checked 2026-11-03: 0 ETH); the exchange/swap functions already exist in the contract and `/market` + swap panel already read live price/volume — they go live automatically after deployment.
 - [ ] Lovable editor/project-creation incident is platform-side and cannot be repaired from this project.
-- [ ] Connect the user's ad account before preparing their first campaign; platform/account selection and provider setup remain to be confirmed.
+- [ ] Connect the user's Google Ads and Facebook/Instagram accounts before preparing their first campaign; provider account selection and setup remain open.
+- [ ] Resume Lovable Cloud and activate OAuth before publishing the protected MCP server; user approved resuming Cloud.
+- [ ] Re-verify a real Sentinel telemetry audit entry and its SHA3-512 digest and ML-DSA-87 signature.
+- [ ] Confirm Sepolia funding, deploy LeviathanCoin, then connect wallet, explorer, and market views; live exchange data depends on deployment and liquidity.
+- [ ] Republish the app after the requested published wallet/market updates and protected MCP configuration are ready.
