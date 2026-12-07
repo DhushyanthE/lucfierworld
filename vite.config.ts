@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/supabase/vite";
+import type { PluginOption } from "vite";
 import path from "path";
 
 // https://vitejs.dev/config/
@@ -9,7 +10,7 @@ export default defineConfig(() => ({
     host: "::",
     port: 8080,
   },
-  plugins: [react(), mcpPlugin()],
+  plugins: [react(), mcpPlugin() as unknown as PluginOption],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

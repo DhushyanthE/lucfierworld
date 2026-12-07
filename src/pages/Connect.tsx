@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import {
   Check, Copy, ExternalLink, LockKeyhole, Wrench,
 } from "lucide-react";
@@ -234,10 +233,7 @@ export default function Connect() {
             <div>
               <p className="font-medium text-amber-200">Server offline / 5xx</p>
               <p className="text-gray-300">
-                Click <strong>Test connection</strong> above. If echo fails, the{" "}
-                <code>mcp</code> edge function has not deployed successfully — redeploy
-                it and retry. The <Link to="/tools" className="text-purple-300 underline">Tool Runner</Link>{" "}
-                page has per-tool payload previews for deeper debugging.
+                Confirm that you completed sign-in and approved the request in your AI client. If the tool list changed recently, publish the latest app version and refresh the client's connection.
               </p>
             </div>
             <div>
