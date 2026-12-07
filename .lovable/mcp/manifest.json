@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "sdk_version": "3.6.2",
-  "path": "/mcp",
+  "sdk_version": "3.4.0",
+  "path": "/functions/v1/mcp",
   "auth": {
     "type": "oauth",
     "issuer": "https://lttxaakpruqqgqdlwpki.supabase.co/auth/v1",
@@ -12,9 +12,9 @@
   },
   "mcp": {
     "server": {
-      "name": "quantum-coin-mcp",
+      "name": "lucfierworld",
       "version": "0.3.0",
-      "title": "Quantum Coin MCP"
+      "title": "lucfierworld"
     },
     "tools": [
       {
