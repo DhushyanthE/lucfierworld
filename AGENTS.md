@@ -1,1 +1,2 @@
 - Sentinel audit writes must use the authenticated user's current audit head and atomic append function, so caller-provided hashes can never establish trusted chain state; persist each finding's digest and signature together.
+- App-hosted MCP must use the Vite Supabase plugin and managed OAuth issuer with an OAuth client-claim check, keeping generated transport protected and rejecting copied app-session tokens.

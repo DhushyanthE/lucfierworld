@@ -9,8 +9,8 @@ import quantumTools from "./tools/quantum";
 const projectRef = import.meta.env["VITE_SUPABASE_PROJECT_ID"] ?? "project-ref-unset";
 
 export default defineMcp({
-  name: "quantum-coin-mcp",
-  title: "Quantum Coin MCP",
+  name: "lucfierworld",
+  title: "lucfierworld",
   version: "0.3.0",
   instructions:
     "Tools for the Quantum Coin / QuantumSynapse Fabric app. Use `echo` to verify connectivity, `get_app_info` for routes and features, and `get_crypto_price` for live USD prices. Quantum tools: `run_qrng`, `run_bb84_simulation`, `run_vqe`, `run_qaoa`. Chain data: `check_blockchain_findings`. Every tool is read-only — none can sign a transaction, call a state-changing contract function, or move funds.",

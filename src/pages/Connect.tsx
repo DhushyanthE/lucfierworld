@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
-  Check, Copy, ExternalLink, Loader2, PlayCircle, Wrench, XCircle,
+  Check, Copy, ExternalLink, LockKeyhole, Wrench,
 } from "lucide-react";
 import { toast } from "sonner";
 import { QRCodeSVG } from "qrcode.react";
@@ -46,54 +46,8 @@ const claudeSnippet = JSON.stringify(
   2,
 );
 
-type ToolStatus =
-  | { kind: "idle" }
-  | { kind: "loading" }
-  | { kind: "ok"; latencyMs: number; summary: string }
-  | { kind: "err"; latencyMs: number; message: string };
-
-async function invokeMcpTool(name: string, args: Record<string, unknown> = {}) {
-  const res = await fetch(mcpUrl, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json, text/event-stream",
-    },
-    body: JSON.stringify({
-      jsonrpc: "2.0",
-      id: crypto.randomUUID(),
-      method: "tools/call",
-      params: { name, arguments: args },
-    }),
-  });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const ct = res.headers.get("content-type") ?? "";
-  if (ct.includes("text/event-stream")) return await res.text();
-  return await res.json();
-}
-
-function extractText(payload: unknown): string {
-  if (typeof payload === "string") return payload.slice(0, 200);
-  const anyPayload = payload as { result?: { content?: Array<{ type: string; text?: string }> } };
-  const content = anyPayload?.result?.content;
-  if (Array.isArray(content)) {
-    const t = content.find((c) => c.type === "text");
-    if (t?.text) return t.text.slice(0, 200);
-  }
-  return JSON.stringify(payload).slice(0, 200);
-}
-
-function StatusBadge({ status }: { status: ToolStatus }) {
-  if (status.kind === "loading") return <Badge variant="secondary"><Loader2 className="w-3 h-3 mr-1 animate-spin" />Testing…</Badge>;
-  if (status.kind === "ok") return <Badge className="bg-emerald-600 hover:bg-emerald-600"><Check className="w-3 h-3 mr-1" />OK · {status.latencyMs}ms</Badge>;
-  if (status.kind === "err") return <Badge variant="destructive"><XCircle className="w-3 h-3 mr-1" />Failed</Badge>;
-  return <Badge variant="outline">Not tested</Badge>;
-}
-
 export default function Connect() {
   const [copiedField, setCopiedField] = useState<string | null>(null);
-  const [echoStatus, setEchoStatus] = useState<ToolStatus>({ kind: "idle" });
-  const [priceStatus, setPriceStatus] = useState<ToolStatus>({ kind: "idle" });
 
   const copy = async (value: string, field: string, label: string) => {
     try {
@@ -104,34 +58,6 @@ export default function Connect() {
     } catch {
       toast.error("Could not copy — select and copy manually");
     }
-  };
-
-  const runTest = async (
-    tool: "echo" | "get_crypto_price",
-    args: Record<string, unknown>,
-    setter: (s: ToolStatus) => void,
-  ) => {
-    setter({ kind: "loading" });
-    const start = performance.now();
-    try {
-      const data = await invokeMcpTool(tool, args);
-      setter({
-        kind: "ok",
-        latencyMs: Math.round(performance.now() - start),
-        summary: extractText(data),
-      });
-    } catch (e) {
-      setter({
-        kind: "err",
-        latencyMs: Math.round(performance.now() - start),
-        message: e instanceof Error ? e.message : String(e),
-      });
-    }
-  };
-
-  const testAll = () => {
-    void runTest("echo", { text: "ping from /connect" }, setEchoStatus);
-    void runTest("get_crypto_price", { coin_id: "bitcoin" }, setPriceStatus);
   };
 
   return (
@@ -152,7 +78,7 @@ export default function Connect() {
           info and live crypto prices for you while you chat.
         </p>
 
-        {/* URL + live status */}
+        {/* OAuth-protected MCP endpoint */}
         <Card className="bg-black/40 border-purple-500/30 mb-10">
           <CardHeader>
             <CardTitle className="text-lg">Your MCP server URL</CardTitle>
@@ -169,30 +95,12 @@ export default function Connect() {
               </Button>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <Button onClick={testAll} size="sm" variant="default">
-                <PlayCircle className="w-4 h-4 mr-2" /> Test connection
-              </Button>
-              <div className="flex items-center gap-2 text-sm">
-                <span className="text-gray-400">echo</span>
-                <StatusBadge status={echoStatus} />
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <span className="text-gray-400">get_crypto_price</span>
-                <StatusBadge status={priceStatus} />
-              </div>
+            <div className="flex items-start gap-3 rounded-md border border-primary/30 bg-primary/5 p-3 text-sm">
+              <LockKeyhole className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+              <p>
+                Sign in and approve the connection when your AI client prompts you. App session tokens are not a way to connect.
+              </p>
             </div>
-
-            {(echoStatus.kind === "ok" || echoStatus.kind === "err") && (
-              <pre className="text-xs bg-black/70 border border-purple-500/20 rounded p-3 overflow-auto max-h-40 text-gray-300">
-{`echo → ${echoStatus.kind === "ok" ? echoStatus.summary : echoStatus.message}`}
-              </pre>
-            )}
-            {(priceStatus.kind === "ok" || priceStatus.kind === "err") && (
-              <pre className="text-xs bg-black/70 border border-purple-500/20 rounded p-3 overflow-auto max-h-40 text-gray-300">
-{`get_crypto_price → ${priceStatus.kind === "ok" ? priceStatus.summary : priceStatus.message}`}
-              </pre>
-            )}
           </CardContent>
         </Card>
 

@@ -3,11 +3,11 @@
 // supabase function: mcp
 // Bundled from src/lib/mcp/index.ts by @lovable.dev/mcp-js.
 // src/lib/mcp/index.ts
-import { defineMcp } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { auth, defineMcp } from "npm:@lovable.dev/mcp-js@3.4.0";
 
 // src/lib/mcp/tools/echo.ts
-import { defineTool } from "npm:@lovable.dev/mcp-js@0.20.0";
-import { z } from "npm:zod@^3.25.76";
+import { defineTool } from "npm:@lovable.dev/mcp-js@3.4.0";
+import { z } from "npm:zod@^4.6.7";
 var echo_default = defineTool({
   name: "echo",
   title: "Echo",
@@ -26,7 +26,7 @@ var echo_default = defineTool({
 });
 
 // src/lib/mcp/tools/app-info.ts
-import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@3.4.0";
 var app_info_default = defineTool2({
   name: "get_app_info",
   title: "Get app info",
@@ -60,8 +60,8 @@ var app_info_default = defineTool2({
 });
 
 // src/lib/mcp/tools/crypto-price.ts
-import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@0.20.0";
-import { z as z2 } from "npm:zod@^3.25.76";
+import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@3.4.0";
+import { z as z2 } from "npm:zod@^4.6.7";
 var crypto_price_default = defineTool3({
   name: "get_crypto_price",
   title: "Get crypto price",
@@ -106,8 +106,8 @@ var crypto_price_default = defineTool3({
 });
 
 // src/lib/mcp/tools/quantum.ts
-import { defineTool as defineTool4 } from "npm:@lovable.dev/mcp-js@0.20.0";
-import { z as z3 } from "npm:zod@^3.25.76";
+import { defineTool as defineTool4 } from "npm:@lovable.dev/mcp-js@3.4.0";
+import { z as z3 } from "npm:zod@^4.6.7";
 function env(name) {
   const runtime = globalThis.Deno;
   return runtime?.env.get(name) ?? "";
@@ -235,14 +235,20 @@ var quantum_default = [
 ];
 
 // src/lib/mcp/index.ts
+var projectRef = "lttxaakpruqqgqdlwpki";
 var mcp_default = defineMcp({
-  name: "quantum-coin-mcp",
-  title: "Quantum Coin MCP",
-  version: "0.2.0",
+  name: "lucfierworld",
+  title: "lucfierworld",
+  version: "0.3.0",
   instructions: "Tools for the Quantum Coin / QuantumSynapse Fabric app. Use `echo` to verify connectivity, `get_app_info` for routes and features, and `get_crypto_price` for live USD prices. Quantum tools: `run_qrng`, `run_bb84_simulation`, `run_vqe`, `run_qaoa`. Chain data: `check_blockchain_findings`. Every tool is read-only \u2014 none can sign a transaction, call a state-changing contract function, or move funds.",
+  auth: auth.oauth.issuer({
+    issuer: `https://${projectRef}.supabase.co/auth/v1`,
+    acceptedAudiences: "authenticated",
+    requireOAuthClientClaim: true
+  }),
   tools: [echo_default, app_info_default, crypto_price_default, ...quantum_default]
 });
 
 // lovable-mcp-supabase-entry.ts
-import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@0.20.0/stacks/supabase";
+import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@3.4.0/stacks/supabase";
 Deno.serve(createSupabaseHandler(mcp_default, { functionName: "mcp" }));
