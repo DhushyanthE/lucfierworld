@@ -48,9 +48,15 @@ export default function RealtimeDemo() {
 
   useEffect(() => {
     let alive = true;
+    if (!userId) {
+      setPings([]);
+      return;
+    }
+
     supabase
       .from("realtime_pings")
       .select("*")
+      .eq("user_id", userId)
       .order("created_at", { ascending: false })
       .limit(50)
       .then(({ data }) => {
@@ -58,10 +64,15 @@ export default function RealtimeDemo() {
       });
 
     const channel = supabase
-      .channel("realtime_pings_demo")
+      .channel(`realtime_pings_demo_${userId}`)
       .on(
         "postgres_changes",
-        { event: "INSERT", schema: "public", table: "realtime_pings" },
+        {
+          event: "INSERT",
+          schema: "public",
+          table: "realtime_pings",
+          filter: `user_id=eq.${userId}`,
+        },
         (payload) => {
           setPings((prev) => [payload.new as Ping, ...prev].slice(0, 50));
         }
@@ -72,7 +83,7 @@ export default function RealtimeDemo() {
       alive = false;
       supabase.removeChannel(channel);
     };
-  }, []);
+  }, [userId]);
 
   const sendPing = async (e: FormEvent) => {
     e.preventDefault();
@@ -127,7 +138,7 @@ export default function RealtimeDemo() {
         <div>
           <h2 className="text-xl font-semibold">Live pings</h2>
           <p className="text-sm text-muted-foreground">
-            Every INSERT into <code>realtime_pings</code> broadcasts to every open browser.
+            Ping messages are visible only to the account that created them.
           </p>
         </div>
         <form onSubmit={sendPing} className="flex gap-2">

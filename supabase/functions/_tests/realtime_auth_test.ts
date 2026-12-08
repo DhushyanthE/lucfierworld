@@ -37,6 +37,12 @@ Deno.test("anon cannot SELECT notifications", async () => {
   assertEquals((data ?? []).length, 0);
 });
 
+Deno.test("anon cannot SELECT realtime_pings", async () => {
+  const c = testClient(URL, ANON);
+  const { data, error } = await c.from("realtime_pings").select("id").limit(1);
+  assert(error || (data ?? []).length === 0, "anonymous users cannot read ping messages");
+});
+
 // The leak sanitizers are disabled for this one test on purpose. `shutdown()`
 // closes the channel and the socket, but realtime-js's disconnect path arms a
 // fallback `setTimeout` it never clears once the socket closes first. That timer

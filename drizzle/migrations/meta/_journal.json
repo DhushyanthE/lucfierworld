@@ -64,6 +64,13 @@
       "when": 1793887684167,
       "tag": "0008_restrict_avatars_listing",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796705863535,
+      "tag": "0009_restrict_realtime_ping_reads",
+      "breakpoints": true
     }
   ]
 }
